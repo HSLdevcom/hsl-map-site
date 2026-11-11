@@ -1,36 +1,37 @@
-HSL Map Site
-====================
+# HSL Map Site
 
-### Development
+## Development
 
 Requires Node 24 (see `engines` in `package.json`).
 
 Install dependencies:
 
-```
+```sh
 npm install
 ```
 
 Start server:
-```
+
+```sh
 npm start
 ```
 
 Open [http://localhost:4000/](http://localhost:4000/)
 
 Lint and test (what CI runs):
-```
+
+```sh
 npm run check-and-build
 ```
 
-### Running in Docker
+## Running in Docker
 
-```
+```sh
 docker build --target production -t hsl-map-site .
 docker run -d -p 4000:4000 hsl-map-site
 ```
 
-### CI/CD and releases
+## CI/CD and releases
 
 CI uses the shared `ci-cd-typescript.yml` workflow from `HSLdevcom/transitdata-shared-workflows`.
 Pushes to `main` publish `hsldevcom/hsl-map-site:edge`. To release, run `npm version <x.y.z>`
