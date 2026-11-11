@@ -1,2 +1,5 @@
 node_modules
 *.log
+lcov.info
+junit.xml
+megalinter-reports/

@@ -2,3 +2,7 @@
 .gitignore
 node_modules
 *.log
+.env
+lcov.info
+junit.xml
+megalinter-reports

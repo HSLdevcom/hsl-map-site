@@ -91,7 +91,6 @@ const router = express.Router();
 
 router.use(locale(['fi', 'sv', 'en']));
 
-
 router.get('/:shortId', (req, res) => {
   const shortId = capitalize(req.params.shortId.replace(/^([a-zA-Z])([0-9]+)$/, '$1 $2'));
 
@@ -117,7 +116,7 @@ router.get('/:shortId', (req, res) => {
   };
 
   fetch('https://kartat.hsl.fi/jore/graphql', options)
-    .then(response => response.json())
+    .then((response) => response.json())
     .then((response) => {
       if (response.errors) {
         throw new Error(JSON.stringify(response.errors));
@@ -132,8 +131,8 @@ router.get('/:shortId', (req, res) => {
         case 1:
           res.redirect(301, getURL(stopIds[0]));
           return;
-        default: // eslint-disable-line no-case-declarations
-          const stops = stopIds.map(stopId => ({
+        default: {
+          const stops = stopIds.map((stopId) => ({
             mode: getMode(stopId, req.locale),
             src: getIcon(stopId),
             url: getURL(stopId),
@@ -142,6 +141,7 @@ router.get('/:shortId', (req, res) => {
             title: texts.title[req.locale],
             stops,
           }));
+        }
       }
     })
     .catch((error) => {

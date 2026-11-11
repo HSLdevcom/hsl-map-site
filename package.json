@@ -5,7 +5,13 @@
   "main": "index.js",
   "scripts": {
     "start": "node server.js",
-    "lint": "eslint ."
+    "lint": "eslint . --fix",
+    "lint:check": "eslint .",
+    "lint:mega": "npx --yes mega-linter-runner@9 --flavor all --release v9.6.0",
+    "lint:mega:fix": "npx --yes mega-linter-runner@9 --flavor all --release v9.6.0 --fix",
+    "lint:mega:changed": "npx --yes mega-linter-runner@9 --flavor all --release v9.6.0 -e VALIDATE_ALL_CODEBASE=false",
+    "test:unit": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info --test-reporter=junit --test-reporter-destination=junit.xml \"test/**/*.test.js\"",
+    "check-and-build": "npm run lint:check && npm run test:unit"
   },
   "repository": {
     "type": "git",
@@ -18,7 +24,7 @@
   },
   "homepage": "https://github.com/HSLdevcom//hsl-map-site#readme",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=24"
   },
   "devDependencies": {
     "eslint": "^8.30.0",
@@ -32,27 +38,5 @@
     "lodash": "^4.18.1",
     "moment": "^2.29.4",
     "node-fetch": "2"
-  },
-  "resolutions": {
-    "body-parser": "1.20.3",
-    "cross-spawn": "7.0.6",
-    "flatted": "3.4.2",
-    "json5": "2.2.3",
-    "minimatch": "3.1.4",
-    "path-to-regexp": "0.1.13",
-    "semver": "6.3.1",
-    "lodash": "4.18.1",
-    "handlebars": "4.7.9",
-    "js-yaml": "^4.3.2",
-    "brace-expansion": "^1.1.18",
-    "postcss": "^8.5.18",
-    "fast-uri": "^3.1.5",
-    "ws": "^8.21.0",
-    "@babel/plugin-transform-modules-systemjs": "^7.29.4",
-    "shell-quote": "^1.9.0",
-    "tmp": "^0.2.6",
-    "form-data": "^4.0.5",
-    "websocket-driver": "^0.7.5",
-    "svgo": "^2.8.3"
   }
 }

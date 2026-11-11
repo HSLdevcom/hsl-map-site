@@ -1,20 +1,17 @@
-FROM node:22-alpine
+FROM hsldevcom/infodevops-docker-base-images:1.1.0-24-node AS production
 
-ENV WORK /opt/mapsite
-ENV NODE_ENV production
+ENV WORK=/opt/mapsite
+ENV NODE_ENV=production
 
-# Create app directory
-RUN mkdir -p ${WORK}
+RUN mkdir -p ${WORK} && chown node:node ${WORK}
 WORKDIR ${WORK}
+USER node
 
-# Install app dependencies
-COPY package.json yarn.lock ${WORK}/
+COPY --chown=node:node package.json package-lock.json ${WORK}/
+RUN npm ci --omit=dev && npm cache clean --force
 
-RUN yarn && yarn cache clean
-
-# Bundle app source
-COPY . ${WORK}
+COPY --chown=node:node . ${WORK}
 
 EXPOSE 4000
 
-CMD yarn start
+CMD ["node", "server.js"]
